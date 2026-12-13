@@ -4,22 +4,18 @@ AIエージェント（Codex CLI）を活用し、**「仕様書を起点に実�
 
 `Plan` → `Work` → `Finish` の3フェーズを厳格なガードレールと機械的な構造検証で強制することで、**開発を回すたびに `docs/` の精度と網羅性が自然に高まるループ**を構築します。
 
-```text
-       ┌───────────────────────────────────────────────────┐
-       │                                                   │
-       ▼                                                   │
-  [ docs/ ]  ──(1. 2ホップ探索で参照)──▶  [ $ddd-plan ]     │
-  (最新の真実)                             計画・副作用検証   │
-       ▲                                       │           │
-       │                                (Status: Ready)    │
-(4. 仕様を蒸留・上書き)                          ▼           │
-(   孤立ファイルを機械検証)                [ $ddd-work ]     │
-       │                                実装・log.md同期    │
-       │                                       │           │
-  [ $ddd-finish ]  ◀─────(Status: Done)────────┘           │
-  PR下書き(pr-draft.md)生成                                 │
-       │                                                   │
-       └──────────(次のタスクの起点になる)──────────────────┘
+```mermaid
+flowchart TD
+    docs["<b>docs/</b><br/>(最新の真実)"]
+    plan["<b>$ddd-plan</b><br/>計画・副作用検証"]
+    work["<b>$ddd-work</b><br/>実装・log.md同期"]
+    finish["<b>$ddd-finish</b><br/>PR下書き(pr-draft.md)生成"]
+
+    docs -- "1. 2ホップ探索で参照" --> plan
+    plan -- "Status: Ready" --> work
+    work -- "Status: Done" --> finish
+    finish -- "4. 仕様を蒸留・上書き<br/>孤立ファイルを機械検証" --> docs
+    finish -. "次のタスクの起点" .-> docs
 ```
 
 ---
